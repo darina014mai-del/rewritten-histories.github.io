@@ -3,181 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Переписанные истории предков — Волонтерский навигатор генеалогии</title>
+    <title>Переписанные истории предков — Навигатор генеалогии</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg: #F7F4EF;
-            --card: #FFFFFF;
-            --text: #22252A;
-            --muted: #5A606A;
-            --accent: #2C4A3E;
-            --accent-hover: #1E352C;
-            --border: #E2DDD5;
+            --bg: #F4F0E8; --card: #FFFFFF; --surface: #EAE3D5;
+            --text: #1B1D1F; --muted: #52575D; --accent: #1F3D31;
+            --accent-light: #E2ECE7; --accent-hover: #142920;
+            --gold: #8C6D3F; --border: #D8CFC0;
+            --shadow: 0 12px 32px rgba(31, 61, 49, 0.06);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-        header {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo { font-weight: 700; font-size: 18px; color: var(--accent); text-decoration: none; }
-        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--text); font-size: 15px; }
-        .hero { padding: 72px 0 56px; text-align: left; }
-        .badge {
-            display: inline-block;
-            background: #E6ECE9;
-            color: var(--accent);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        h1 { font-size: 42px; line-height: 1.15; margin-bottom: 20px; max-width: 780px; }
-        .hero p { font-size: 19px; color: var(--muted); max-width: 680px; margin-bottom: 32px; }
-        .buttons { display: flex; gap: 16px; flex-wrap: wrap; }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            padding: 14px 26px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        h1, h2, h3, .logo, .stat-num { font-family: 'Lora', serif; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 18px 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(244,240,232,0.95); backdrop-filter: blur(10px); z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 20px; color: var(--accent); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; }
+        .nav-cta { background: var(--accent); color: #fff !important; padding: 9px 18px; border-radius: 8px; }
+        .hero { padding: 76px 0 60px; border-bottom: 1px solid var(--border); }
+        .badge { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 22px; }
+        h1 { font-size: 48px; line-height: 1.12; margin-bottom: 22px; max-width: 850px; }
+        .hero-sub { font-size: 19px; color: var(--muted); max-width: 740px; margin-bottom: 34px; }
+        .buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+        .btn-primary { background: var(--accent); color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; border: none; cursor: pointer; }
         .btn-primary:hover { background: var(--accent-hover); }
-        .btn-secondary {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 14px 26px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        section { padding: 48px 0; border-top: 1px solid var(--border); }
-        h2 { font-size: 28px; margin-bottom: 24px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-        }
-        .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
-        .card p { font-size: 15px; color: var(--muted); }
-        .about-box {
-            background: var(--card);
-            border-left: 4px solid var(--accent);
-            padding: 28px;
-            border-radius: 8px;
-        }
-        footer {
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 14px;
-            text-align: center;
-        }
-        max-width: 600px {
-            h1 { font-size: 30px; }
-            .nav-links { display: none; }
-        }
+        .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; }
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; padding-top: 28px; border-top: 1px solid var(--border); }
+        .stat-item { background: rgba(255,255,255,0.65); padding: 18px; border-radius: 10px; border: 1px solid var(--border); }
+        .stat-num { font-size: 26px; font-weight: 700; color: var(--accent); display: block; }
+        .stat-label { font-size: 13px; color: var(--muted); }
+        .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; margin: 56px 0; box-shadow: var(--shadow); }
+        .tool-tag { color: var(--gold); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: block; }
+        .tool-box h2 { font-size: 28px; margin-bottom: 10px; }
+        .tool-desc { color: var(--muted); margin-bottom: 22px; font-size: 15px; }
+        .search-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+        .input-field { flex: 1; min-width: 240px; padding: 14px 16px; border: 2px solid var(--border); border-radius: 8px; font-size: 16px; background: #FAF8F5; }
+        .search-results { display: none; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .variants-panel { background: var(--surface);
+Error 404 (Not Found)!!1
+www.gstatic.com
+
+
+padding: 16px; border-radius: 10px; margin-bottom: 18px; }
+        .variant-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .chip { background: var(--card); border: 1px solid var(--border); padding: 5px 12px; border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--accent); }
+        .db-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+        .db-quick-link { display: block; padding: 14px; background: var(--accent-light); color: var(--accent); text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; text-align: center; }
+        section { padding: 56px 0; border-top: 1px solid var(--border); }
+        .section-header { margin-bottom: 32px; }
+        .section-header h2 { font-size: 32px; margin-bottom: 8px; }
+        .section-header p { color: var(--muted); font-size: 16px; }
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+        .filter-btn { padding: 9px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 14px; }
+        .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-size: 20px; margin-bottom: 10px; }
+        .card p { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+        .card-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 14px; }
+        .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .time-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+        .year-badge { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 6px; display: block; }
+        .generator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #FAF8F5; }
+        .letter-preview { background: #FAF8F5; border: 1px dashed var(--gold); padding: 20px; border-radius: 10px; font-size: 14px; white-space: pre-line; min-height: 250px; }
+        details { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 10px; }
+        summary { font-weight: 600; font-size: 16px; cursor: pointer; }
+        details p { margin-top: 12px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--border); padding-top: 12px; }
+        .about-box { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent); padding: 32px; border-radius: 12px; }
+        .disclaimer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+        footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; text-align: center; }
+        max-width: 768px { h1 { font-size: 32px; } .nav-links { display: none; } .generator-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-
 <div class="container">
     <header>
-        <a href="#" class="logo">Переписанные истории предков</a>
-        <nav class="nav-links">
-            <a href="#steps">С чего начать</a>
-            <a href="#databases">Единая база</a>
-            <a href="#about">О проекте</a>
-        </nav>
+        <div class="header-inner">
+            <a href="#" class="logo">Переписанные истории предков</a>
+            <nav class="nav-links">
+                <a href="#smart-search">Поиск фамилий</a>
+                <a href="#catalog">Базы РФ</a>
+                <a href="#letter-gen">Конструктор запроса</a>
+                <a href="#timeline">Хронология</a>
+                <a href="#about">О
+
+
+проекте</a>
+                <a href="#request" class="nav-cta">Помощь волонтеров</a>
+            </nav>
+        </div>
     </header>
-
     <div class="hero">
-        <div class="badge">Бесплатная волонтерская инициатива • Открытые архивы РФ</div>
+        <div class="badge">Исследовательская волонтерская платформа • Открытые источники РФ</div>
         <h1>Переписанные истории предков</h1>
-        <p>Помогаем семьям российских немцев — от Поволжья до Сибири и Казахстана — бесплатно находить корни, расшифровывать старые документы и собирать
-
-
-разрозненные архивы в единую семейную историю.</p>
+        <p class="hero-sub">Единый цифровой навигатор для восстановления родословной российских немцев: от Поволжья и Северо-Запада до Сибири, Урала, Кавказа и Казахстана. Объединяем открытые государственные базы, алгоритмы поиска искаженных фамилий и бесплатную помощь волонтеров.</p>
         <div class="buttons">
-            <a href="#request" class="btn-primary">Попросить помощь волонтеров</a>
-            <a href="#steps" class="btn-secondary">Изучить пошаговый гайд</a>
+            <a href="#smart-search" class="btn-primary">Найти предка по базам</a>
+            <a href="#letter-gen" class="btn-secondary">Составить запрос в архив</a>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-num">Вся география</span><span class="stat-label">Поволжье, Сибирь, СПб, Урал, Кавказ</span></div>
+            <div class="stat-item"><span class="stat-num">75+ лет</span><span class="stat-label">Работаем с открытыми фондами по ФЗ-125</span></div>
+            <div class="stat-item"><span class="stat-num">100% бесплатно</span><span class="stat-label">Некоммерческая волонтерская инициатива</span></div>
+            <div class="stat-item"><span class="stat-num">Единое окно</span><span class="stat-label">Сквозной поиск по ключевым базам РФ</span></div>
         </div>
     </div>
 
-    <section id="steps">
-        <h2>4 шага: как начать поиск без опыта</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>1. Фиксация точки А</h3>
-                <p>Собираем всё, что известно сейчас: ФИО самого раннего родственника, примерный год рождения и название колонии или села.</p>
+
+<div id="smart-search" class="tool-box">
+        <span class="tool-tag">Инструмент 01 • Алгоритм фонетических замен</span>
+        <h2>Умный поиск фамилии по открытым базам</h2>
+        <p class="tool-desc">При переписи и переводе немецких документов писари часто искажали фамилии на слух (например, <em>Hiemer → Гиммер / Химмер</em>). Введите фамилию предка — алгоритм подберет возможные варианты написания и создаст прямые ссылки для поиска.</p>
+        <div class="search-bar">
+            <input type="text" id="surnameInput" class="input-field" placeholder="Например: Гиммер, Шмидт или Hiemer...">
+            <button onclick="runSmartSearch()" class="btn-primary">Подобрать варианты и искать</button>
+        </div>
+        <div id="searchResults" class="search-results">
+            <div class="variants-panel">
+                <strong>Возможные варианты написания в архивных делах:</strong>
+                <div id="variantChips" class="variant-chips"></div>
             </div>
-            <div class="card">
-                <h3>2. Проверка вариантов фамилии</h3>
-                <p>Писари переводили немецкие фамилии на слух (например, Hiemer → Гиммер или Химмер). Проверяем все фонетические версии.</p>
+            <div id="linksContainer" class="db-links-grid"></div>
+        </div>
+    </div>
+
+    <section id="catalog">
+        <div class="section-header">
+            <h2>Навигатор легальных открытых баз и архивов</h2>
+            <p>Выберите интересующий регион или тип документов, чтобы перейти к проверенным государственным и научным ресурсам.</p>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCards('all', this)">Все источники</button>
+            <button class="filter-btn" onclick="filterCards('metrics', this)">Метрики и переписи</button>
+            <button class="filter-btn" onclick="filterCards('repress', this)">Репрессированные и трудармия</button>
+            <button class="filter-btn" onclick="filterCards('regions', this)">Региональные архивы РФ</button>
+        </div>
+        <div class="grid" id="dbGrid">
+            <div class="card" data-category="metrics">
+                <div>
+                    <span class="tool-tag">Метрические книги • Вся Россия</span>
+                    <h3>Яндекс.Архив</h3>
+                    <p>Бесплатный полнотекстовый поиск по миллионам оцифрованных страниц метрических книг, ревизских сказок и исповедных ведомостей региональных архивов РФ.</p>
+                </div>
+                <a href="https://ya.ru" target="_blank" class="card-link">Перейти в Яндекс.Архив →</a>
             </div>
-            <div class="card">
-                <h3>3. Открытые базы и переписи</h3>
-                <p>Ищем упоминания в оцифрованных метрических книгах, ревизских сказках, Яндекс.Архиве и открытых списках репрессированных.</p>
+            <div class="card" data-category="repress">
+                <div>
+                    <span class="tool-tag">Книги памяти • Открытый доступ</span>
+                    <h3>Открытый список</h3>
+                    <p>Крупнейшая открытая база данных о жертвах политических репрессий в СССР. Помогает найти место рождения, дату ареста, высылки или мобилизации в трудармию.</p>
+                </div>
+                <a href="https://openlist.wiki" target="_blank" class="card-link">Открыть базу данных →</a>
             </div>
-            <div class="card">
-                <h3>4. Запрос в госархив</h3>
-                <p>Помогаем правильно определить нужный фонд, опись и дело для официального обращения в государственные архивы РФ и ЗАГС.</p>
+            <div class="card" data-category="metrics">
+                <div>
+                    <span class="tool-tag">Научный каталог • До 1917 года</span>
+                    <h3>База профессора Э. Амбургера</h3>
+                    <p>Академический справочник иностранцев в дореволюционной России: пасторы, учителя, врачи, инженеры, ремесленники и колонисты с привязкой к местам службы.</p>
+                </div>
+                <a href="https://ios-regensburg.de" target="_blank" class="card-link">Искать в базе Амбургера →</a>
+            </div>
+            <div class="card" data-category="regions">
+                <div>
+                    <span class="tool-tag">Единый портал • Росархив</span>
+                    <h3>Архивы России (все регионы)</h3>
+                    <p>Официальный справочник государственных архивов РФ: контакты, путеводители по фондам Поволжья, Сибири (Омск, Алтай), Урала, Северо-Запада и Кавказа.</p>
+                </div>
+                <a href="https://rusarchives.ru" target="_blank" class="card-link">Открыть портал Росархива →</a>
+            </div>
+            <div class="card" data-category="regions">
+
+
+<div>
+                    <span class="tool-tag">Северо-Запад • СПб и область</span>
+                    <h3>Архивы Санкт-Петербурга (ЦГИА)</h3>
+                    <p>Электронный читальный зал архивов Петербурга и Ленинградской области: метрические книги лютеранских и католических приходов Ингерманландии и столицы.</p>
+                </div>
+                <a href="https://spbarchives.ru" target="_blank" class="card-link">Перейти в архивы СПб →</a>
+            </div>
+            <div class="card" data-category="repress">
+                <div>
+                    <span class="tool-tag">Архивы Минобороны РФ</span>
+                    <h3>ОБД «Мемориал» и «Память народа»</h3>
+                    <p>Государственные базы документов Второй мировой войны: сведения о предках, призванных в РККА до осени 1941 года, списки безвозвратных потерь и награждений.</p>
+                </div>
+                <a href="https://obd-memorial.ru" target="_blank" class="card-link">Перейти в ОБД Мемориал →</a>
             </div>
         </div>
     </section>
 
-    <section id="databases">
-        <h2>Единый навигатор открытых источников</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Архивы Поволжья и регионов</h3>
-                <p>Справочник фондов ГИАНП (г. Энгельс), ГАСО, а также архивов Сибири, Урала, Кавказа и Ленинградской области.</p>
-            </div>
-            <div class="card">
-                <h3>Базы переселенцев и колонистов</h3>
-                <p>Систематизированные ссылки на списки первых поселенцев, переписи 1798 и 1857 годов и базу профессора Э. Амбургера.</p>
-            </div>
-            <div class="card">
-                <h3>Память о репрессированных</h3>
-                <p>Открытые государственные книги памяти, базы трудармии и списки спецпоселений с поиском по фамилии и месту рождения.</p>
+    <section id="letter-gen">
+        <div class="tool-box" style="margin: 0;">
+            <span class="tool-tag">Инструмент 02 • Помощь новичкам</span>
+            <h2>Конструктор официального запроса в госархив</h2>
+            <p class="tool-desc">Не знаете, как правильно написать обращение в региональный архив? Заполните поля слева — система сформирует готовый шаблон заявления.</p>
+            <div class="generator-grid">
+                <div>
+                    <div class="form-group"><label>В какой архив обращаетесь</label><input type="text" id="archName" placeholder="Например: ГАСО, ГИАОО или ЦГИА СПб" oninput="updateLetter()"></div>
+                    <div class="form-group"><label>Ваши ФИО (от кого запрос)</label><input type="text" id="userName" placeholder="Иванова Мария Александровна" oninput="updateLetter()"></div>
+                    <div class="form-group"><label>ФИО искомого предка и примерный год рождения</label><input type="text" id="ancestorName" placeholder="Гиммер Иоганн Георгиевич, ок. 1895 г.р." oninput="updateLetter()"></div>
+                    <div class="form-group"><label>Населенный пункт / колония / волость</label><input type="text" id="villageName" placeholder="Название села, колонии или уезда" oninput="updateLetter()"></div>
+                    <div class="form-group">
+                        <label>Что именно нужно найти</label>
+                        <select id="docType" onchange="updateLetter()">
+                            <option value="Запись о рождении / крещении">Запись о рождении / крещении</option>
+                            <option value="Запись о бракосочетании">Запись о бракосочетании</option>
+                            <option value="Состав семьи (посемейный список / ревизия)">Состав семьи (посемейный список / ревизия)</option>
+                            <option value="Архивная справка о спецпоселении / репрессии">Архивная справка о спецпоселении / репрессии</option>
+                        </select>
+                    </div>
+                    <button onclick="copyLetter()" class="btn-primary">Скопировать готовый текст запроса</button>
+                </div>
+                <div>
+                    <label style="display:block; font-size:13px; font-weight:600; margin-bottom:8px;">Предпросмотр официального заявления:</label>
+                    <div id="letterOutput" class="letter-preview"></div>
+                </div>
             </div>
         </div>
+    </section>
+Архивы Санкт-Петербурга
+spbarchives.ru
+
+
+<section id="timeline">
+        <div class="section-header">
+            <h2>Где искать документы по периодам истории</h2>
+            <p>Понимание исторического контекста подскажет, в каком именно ведомстве хранятся записи о вашей семье.</p>
+        </div>
+        <div class="timeline">
+            <div class="time-card"><span class="year-badge">1763 – 1870</span><h4>Основание колоний и ревизии</h4><p>Ищем в списках первых поселенцев, ревизских сказках (1798, 1834, 1850, 1857 гг.) и церковных метрических книгах лютеранских и католических приходов.</p></div>
+            <div class="time-card"><span class="year-badge">1871 – 1917</span><h4>Посемейные списки и переселения</h4><p>После отмены статуса колонистов заводились посемейные списки волостных правлений. Многие семьи в этот период переселялись в Сибирь, на Урал и в Казахстан.</p></div>
+            <div class="time-card"><span class="year-badge">1918 – 1940</span><h4>Первые книги ЗАГС</h4><p>Записи переходят из церквей в органы ЗАГС. Документы старше 75 лет передаются на государственное хранение в областные и республиканские архивы.</p></div>
+            <div class="time-card"><span class="year-badge">1941 – 1955</span><h4>Депортация и трудармия</h4><p>Сведения о переселении и учете ищут в информационных центрах МВД (ИЦ МВД по месту высылки и спецпоселения), а также в открытых книгах памяти.</p></div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="section-header"><h2>Частые вопросы начинающих исследователей</h2></div>
+        <details><summary>С чего начать, если я знаю только фамилию прабабушки и примерный регион? <span>+</span></summary><p>Начните с опроса всех старших родственников (запишите на диктофон названия сел, имена братьев и сестер, вероисповедание — лютеране или католики, это критически важно для поиска метрик). Затем проверьте фамилию через наш «Умный поиск» в Яндекс.Архиве и Открытом списке.</p></details>
+        <details><summary>Почему на старых форумах сложно найти информацию новичку? <span>+</span></summary><p>Многие форумы создавались десятилетия назад, там используется сложная архивная терминология (Фонд — Опись — Дело), а информация разбросана по тысячам страниц. Наш проект создан именно для того, чтобы перевести архивный язык на понятный и бесплатно подсказать маршрут поиска.</p></details>
+        <details><summary>Какие документы находятся в открытом доступе в РФ? <span>+</span></summary><p>Согласно ФЗ-125 «Об архивном деле в РФ», ограничения на доступ к документам, содержащим личную и семейную тайну, действуют 75 лет со дня их создания. Все метрические книги, ревизские сказки и дела старше 75 лет являются общедоступными.</p></details>
     </section>
 
     <section id="about">
-        <h2>Зачем создан этот проект</h2>
         <div class="about-box">
-            <p><strong>«Переписанные истории предков»</strong> — это молодежный волонтерский проект, выросший из личного поиска корней моей семьи. Столкнувшись с тем, что архивная информация разбросана по десяткам закрытых форумов, а новичкам сложно разобраться в старых документах, я решила создать открытую и дружелюбную точку входа для всех, кто хочет восстановить память своей семьи.</p>
+            <h2 style="margin-bottom: 16px;">О проекте «Переписанные истории предков»</h2>
+            <p><strong>«Переписанные истории предков» (Rewritten Ancestral Histories)</strong> — молодежная волонтерская инициатива, выросшая из моего личного опыта поиска семейных корней. Изучая историю своей семьи, я увидела две главные проблемы: архивные данные разбросаны по десяткам разрозненных источников, а новички часто не знают, с какой стороны подступиться к старым документам и искаженным при переводе фамилиям.</p>
             
 
-            <p style="font-size: 14px; color: #5A606A;"><em>Дисклеймер: проект носит исключительно культурно-просветительский и волонтерский характер, работает с открытыми источниками РФ и архивными документами старше 75-ти лет (в соответствии с законодательством об архивном деле),использует только легальные открытые государственные архивы и базы данных РФ и не оказывает платных услуг.</em></p>
+            <p>Этот сайт объединяет легальные открытые ресурсы РФ, понятные алгоритмы поиска и команду волонтеров, готовую безвозмездно помочь семьям восстановить их историю независимо от региона.</p>
+            <div class="disclaimer"><strong>Правовая информация:</strong> проект носит исключительно культурно-просветительский и волонтерский характер, не оказывает платных услуг и опирается на открытые источники РФ, архивные документы старше 75 лет (в соответствии с законодательством РФ) и материалы, полученные в рамках сотрудничества с архивами.</div>
         </div>
     </section>
 
     <section id="request" style="text-align: center;">
-        <h2>Нужна помощь с поиском или расшифровкой?</h2>
-        <p style="color: var(--muted); max-width: 600px; margin: 0 auto 24px;">Оставьте заявку, указав всё, что знаете о предках — мы поможем составить маршрут поиска и подскажем, в какой архив обратиться.</p>
-        <a href="https://t.me/myrrrrrmayy" target="_blank" class="btn-primary">Написать волонтерам в Telegram</a>
+        <h2 style="font-size: 32px; margin-bottom: 14px;">Нужна помощь волонтеров с поиском или расшифровкой?</h2>
+        <p style="color: var(--muted);
+
+
+max-width: 620px; margin: 0 auto 28px;">Напишите нам в Telegram, указав всё, что вам уже известно о предках — мы поможем составить маршрут поиска, расшифровать старую запись или определить нужный архив.</p>
+        <a href="https://t.me" target="_blank" class="btn-primary">Написать волонтерам в Telegram</a>
     </section>
 
-    <footer>
-        © 2027 «Переписанные истории предков» (Rewritten Ancestral Histories). Материалы основаны на открытых источниках РФ, архивных документах старше 75-ти лет и данных, предоставленных в рамках сотрудничества с архивами.
-    </footer>
+    <footer>© 2027 «Переписанные истории предков» (Rewritten Ancestral Histories). Некоторые материалы основаны на открытых источниках РФ, документах старше 75 лет и данных, предоставленных при сотрудничестве с архивами.</footer>
 </div>
 
+<script>
+    function runSmartSearch() {
+        const raw = document.getElementById('surnameInput').value.trim();
+        if (!raw) { alert('Введите фамилию предка для поиска.'); return; }
+        const variants = new Set([raw]);
+        const lower = raw.toLowerCase();
+        const rules = [[/г/g, 'х'], [/х/g, 'г'], [/б/g, 'п'], [/п/g, 'б'], [/д/g, 'т'], [/т/g, 'д'], [/в/g, 'ф'], [/ф/g, 'в'], [/ш/g, 'с'], [/с/g, 'ш'], [/е/g, 'э'], [/э/g, 'е'], [/и/g, 'е'], [/мм/g, 'м'], [/нн/g, 'н'], [/тт/g, 'т'], [/пп/g, 'п']];
+        rules.forEach(([pattern, rep]) => {
+            if (pattern.test(lower)) {
+                const changed = lower.replace(pattern, rep);
+                variants.add(changed.charAt(0).toUpperCase() + changed.slice(1));
+            }
+        });
+        if (/^[a-zA-ZäöüßÄÖÜ]+$/.test(raw)) {
+            let ruApprox = lower.replace(/^h/, 'г').replace(/sch/g, 'ш').replace(/ei/g, 'ай').replace(/ie/g, 'и').replace(/eu/g, 'ой').replace(/tz|z/g, 'ц').replace(/w/g, 'в').replace(/v/g, 'ф').replace(/s/g, 'з').replace(/m/g, 'м').replace(/n/g, 'н').replace(/r/g, 'р').replace(/l/g, 'л').replace(/t/g, 'т').replace(/d/g, 'д').replace(/k|ck/g, 'к').replace(/b/g, 'б').replace(/p/g, 'п').replace(/g/g, 'г').replace(/e/g, 'е').replace(/a/g, 'а').replace(/o/g, 'о').replace(/u/g, 'у');
+            const cap1 = ruApprox.charAt(0).toUpperCase() + ruApprox.slice(1);
+            variants.add(cap1);
+            if (cap1.startsWith('Г')) { variants.add('Х' + cap1.slice(1)); }
+        }
+        const chipsContainer = document.getElementById('variantChips');
+        chipsContainer.innerHTML = '';
+        variants.forEach(v => {
+            const span = document.createElement('span');
+            span.className = 'chip';
+            span.textContent = v;
+            chipsContainer.appendChild(span);
+        });
+        const encoded = encodeURIComponent(raw);
+        document.getElementById('linksContainer').innerHTML = `
+            <a href="https://ya.ru{encoded}" target="_blank" class="db-quick-link">Искать в Яндекс.Архиве →</a>
+            <a href="https://openlist.wiki{encoded}" target="_blank" class="db-quick-link">Искать в Открытом списке →</a>
+            <a href="https://obd-memorial.ru{encoded}" target="_blank" class="db-quick-link">Искать в ОБД Мемориал →</a>
+            <a href="https://ya.ru{encoded}+немецкая+колония+архив" target="_blank" class="db-quick-link">Поиск по колониям и описям →</a>
+        `;
+        document.getElementById('searchResults').style.display = 'block';
+    }
+    function filterCards(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#dbGrid .card').forEach(card => {
+            card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'flex' : 'none';
+        });
+    }
+    function updateLetter() {
+        const arch = document.getElementById('archName').value || '[Наименование государственного архива]';
+        const user = document.getElementById('userName').value || '[Ваши ФИО полностью]';
+        const ancestor = document.getElementById('ancestorName').value || '[ФИО предка и примерный год рождения]';
+        const village = document.getElementById('villageName').value || '[Название колонии / села / волости]';
+        const doc = document.getElementById('docType').value;
+        document.getElementById('letterOutput').textContent = `Директору ${arch}\nОт
+
+
+${user}\n\nЗАЯВЛЕНИЕ О ПРОВЕДЕНИИ ГЕНЕАЛОГИЧЕСКОГО ПОИСКА\n\nПрошу Вас провести выявление архивных сведений (документы старше 75 лет в соответствии со ст. 25 ФЗ-125 «Об архивном деле в РФ») в отношении моего предка:\n— ФИО: ${ancestor}\n— Место проживания / приписки: ${village}\n\nПрошу проверить наличие документа: ${doc}.\nПри положительном результате прошу сообщить шифр дела (фонд, опись, дело) и стоимость изготовления архивной справки или копии листа.\n\nС уважением, ${user}`;
+    }
+    function copyLetter() {
+        navigator.clipboard.writeText(document.getElementById('letterOutput').textContent).then(() => {
+            alert('Текст заявления скопирован! Теперь вы можете вставить его в письмо или электронную приемную архива.');
+        });
+    }
+    updateLetter();
+</script>
 </body>
 </html>
+
+
+
+
+
