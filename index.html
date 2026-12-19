@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переписанные истории предков — Волонтерский навигатор генеалогии</title>
+    <style>
+        :root {
+            --bg: #F7F4EF;
+            --card: #FFFFFF;
+            --text: #22252A;
+            --muted: #5A606A;
+            --accent: #2C4A3E;
+            --accent-hover: #1E352C;
+            --border: #E2DDD5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-weight: 700; font-size: 18px; color: var(--accent); text-decoration: none; }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--text); font-size: 15px; }
+        .hero { padding: 72px 0 56px; text-align: left; }
+        .badge {
+            display: inline-block;
+            background: #E6ECE9;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 42px; line-height: 1.15; margin-bottom: 20px; max-width: 780px; }
+        .hero p { font-size: 19px; color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+        .buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 14px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        section { padding: 48px 0; border-top: 1px solid var(--border); }
+        h2 { font-size: 28px; margin-bottom: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
+        .card p { font-size: 15px; color: var(--muted); }
+        .about-box {
+            background: var(--card);
+            border-left: 4px solid var(--accent);
+            padding: 28px;
+            border-radius: 8px;
+        }
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+        max-width: 600px {
+            h1 { font-size: 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="#" class="logo">Переписанные истории предков</a>
+        <nav class="nav-links">
+            <a href="#steps">С чего начать</a>
+            <a href="#databases">Единая база</a>
+            <a href="#about">О проекте</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="badge">Бесплатная волонтерская инициатива • Открытые архивы РФ</div>
+        <h1>Переписанные истории предков</h1>
+        <p>Помогаем семьям российских немцев — от Поволжья до Сибири и Казахстана — бесплатно находить корни, расшифровывать старые документы и собирать
+
+
+разрозненные архивы в единую семейную историю.</p>
+        <div class="buttons">
+            <a href="#request" class="btn-primary">Попросить помощь волонтеров</a>
+            <a href="#steps" class="btn-secondary">Изучить пошаговый гайд</a>
+        </div>
+    </div>
+
+    <section id="steps">
+        <h2>4 шага: как начать поиск без опыта</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Фиксация точки А</h3>
+                <p>Собираем всё, что известно сейчас: ФИО самого раннего родственника, примерный год рождения и название колонии или села.</p>
+            </div>
+            <div class="card">
+                <h3>2. Проверка вариантов фамилии</h3>
+                <p>Писари переводили немецкие фамилии на слух (например, Hiemer → Гиммер или Химмер). Проверяем все фонетические версии.</p>
+            </div>
+            <div class="card">
+                <h3>3. Открытые базы и переписи</h3>
+                <p>Ищем упоминания в оцифрованных метрических книгах, ревизских сказках, Яндекс.Архиве и открытых списках репрессированных.</p>
+            </div>
+            <div class="card">
+                <h3>4. Запрос в госархив</h3>
+                <p>Помогаем правильно определить нужный фонд, опись и дело для официального обращения в государственные архивы РФ и ЗАГС.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="databases">
+        <h2>Единый навигатор открытых источников</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Архивы Поволжья и регионов</h3>
+                <p>Справочник фондов ГИАНП (г. Энгельс), ГАСО, а также архивов Сибири, Урала, Кавказа и Ленинградской области.</p>
+            </div>
+            <div class="card">
+                <h3>Базы переселенцев и колонистов</h3>
+                <p>Систематизированные ссылки на списки первых поселенцев, переписи 1798 и 1857 годов и базу профессора Э. Амбургера.</p>
+            </div>
+            <div class="card">
+                <h3>Память о репрессированных</h3>
+                <p>Открытые государственные книги памяти, базы трудармии и списки спецпоселений с поиском по фамилии и месту рождения.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Зачем создан этот проект</h2>
+        <div class="about-box">
+            <p><strong>«Переписанные истории предков»</strong> — это молодежный волонтерский проект, выросший из личного поиска корней моей семьи. Столкнувшись с тем, что архивная информация разбросана по десяткам закрытых форумов, а новичкам сложно разобраться в старых документах, я решила создать открытую и дружелюбную точку входа для всех, кто хочет восстановить память своей семьи.</p>
+            
+
+            <p style="font-size: 14px; color: #5A606A;"><em>Дисклеймер: проект носит исключительно культурно-просветительский и волонтерский характер, работает с открытыми источниками РФ и архивными документами старше 75-ти лет (в соответствии с законодательством об архивном деле),использует только легальные открытые государственные архивы и базы данных РФ и не оказывает платных услуг.</em></p>
+        </div>
+    </section>
+
+    <section id="request" style="text-align: center;">
+        <h2>Нужна помощь с поиском или расшифровкой?</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto 24px;">Оставьте заявку, указав всё, что знаете о предках — мы поможем составить маршрут поиска и подскажем, в какой архив обратиться.</p>
+        <a href="https://t.me/myrrrrrmayy" target="_blank" class="btn-primary">Написать волонтерам в Telegram</a>
+    </section>
+
+    <footer>
+        © 2027 «Переписанные истории предков» (Rewritten Ancestral Histories). Материалы основаны на открытых источниках РФ, архивных документах старше 75-ти лет и данных, предоставленных в рамках сотрудничества с архивами.
+    </footer>
+</div>
+
+</body>
+</html>
