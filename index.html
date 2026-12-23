@@ -1,4 +1,25 @@
 
+18px; color: var(--muted); font-size: 14px; }
+        .guide-list li { margin-bottom: 8px; }
+        .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .time-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+        .year-badge { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 700; color: var(--terra); margin-bottom: 6px; display: block; }
+        .generator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #FCF9F5; }
+        .letter-preview { background: #FCF9F5; border: 1px dashed var(--terra); padding: 22px; border-radius: 14px; font-size: 14px; white-space: pre-line; min-height: 260px; }
+        details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 12px; }
+        summary { font-weight: 600; font-size: 16px; cursor: pointer; }
+        details p { margin-top: 12px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--border); padding-top: 12px; }
+        .about-box { background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--terra); padding: 32px; border-radius: 16px; }
+        .disclaimer { margin-top: 20px; padding: 16px; background: var(--surface); border-radius: 10px; font-size: 13px; color: var(--muted); }
+        footer { padding: 38px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; text-align: center; }
+        max-width: 768px { h1 { font-size: 32px; } .nav-links { display: none; } .generator-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+
 <body>
 <div class="container">
     <header>
@@ -16,15 +37,15 @@
     </header>
 
     <div class="hero">
-        <div class="badge">Исследовательская волонтерская платформа • Открытые источники РФ</div>
+        <div class="badge">Молодежная волонтерская платформа • Открытые источники РФ</div>
         <h1>Переписанные истории предков</h1>
-        <p class="hero-sub">Единый цифровой навигатор для восстановления родословной российских немцев: от Поволжья и Центральной России до Сибири, Урала, Кавказа и Казахстана. Объединяем открытые государственные базы, алгоритмы поиска искаженных фамилий и бесплатную помощь волонтеров.</p>
+        <p class="hero-sub">Единый цифровой навигатор для восстановления родословной российских немцев: от Поволжья и Центральной России до Сибири, Урала, Кавказа и Казахстана. Объединяем легальные государственные базы, алгоритмы поиска искаженных фамилий и бесплатную помощь волонтеров.</p>
         <div class="buttons">
             <a href="#smart-search" class="btn-primary">Найти предка по базам</a>
             <a href="#letter-gen" class="btn-secondary">Составить запрос в архив</a>
         </div>
         <div class="stats-bar">
-            <div class="stat-item"><span class="stat-num">Вся география</span><span class="stat-label">Поволжье, Центр РФ, Сибирь, Урал, Кавказ</span></div>
+            <div class="stat-item"><span class="stat-num">Вся география</span><span class="stat-label">Поволжье, Центр РФ (Иваново), Сибирь, Урал</span></div>
             <div class="stat-item"><span class="stat-num">75+ лет</span><span class="stat-label">Работаем с открытыми фондами по ФЗ-125</span></div>
             <div class="stat-item"><span class="stat-num">100% бесплатно</span><span class="stat-label">Некоммерческая волонтерская инициатива</span></div>
             <div class="stat-item"><span class="stat-num">Единое окно</span><span class="stat-label">Сквозной поиск по ключевым базам РФ</span></div>
@@ -34,14 +55,21 @@
     <div id="smart-search" class="tool-box">
         <span class="tool-tag">Инструмент 01 • Алгоритм фонетических замен</span>
         <h2>Умный поиск фамилии по открытым базам</h2>
-        <p class="tool-desc">При переписи и переводе немецких документов писари часто искажали фамилии на слух (например, <em>Hiemer → Гиммер / Химмер</em>, <em>Vogel → Фогель / Вогель</em>). Введите фамилию предка — алгоритм подберет возможные варианты написания и создаст прямые ссылки для поиска.</p>
+        <p class="tool-desc">При переписи и переводе немецких документов писари часто искажали фамилии на слух. Введите фамилию предка или нажмите на пример ниже — алгоритм подберет возможные варианты написания и создаст прямые ссылки для поиска.</p>
+        <div class="quick-examples">
+            <span>Попробовать на примере:</span>
+            <button type="button" class="ex-btn" onclick="quickExample('Майер')">Майер</button>
+            <button type="button" class="ex-btn" onclick="quickExample('Vogel')">Vogel</button>
+            <button type="button" class="ex-btn" onclick="quickExample('Hiemer')">Hiemer</button>
+            <button type="button" class="ex-btn" onclick="quickExample('Шмидт')">Шмидт</button>
+        </div>
         <div class="search-bar">
-            <input type="text" id="surnameInput" class="input-field" placeholder="Например: Гиммер, Майер, Vogel или Hiemer..." onkeydown="if(event.key==='Enter') runSmartSearch()">
+            <input type="text" id="surnameInput" class="input-field" placeholder="Введите фамилию предка (например: Майер, Vogel, Гиммер)..." onkeydown="if(event.key==='Enter') runSmartSearch()">
             <button type="button" onclick="runSmartSearch()" class="btn-primary">Подобрать варианты и искать</button>
         </div>
         <div id="searchResults" class="search-results">
             <div class="variants-panel">
-                <strong>Возможные варианты написания в архивных делах (нажмите на вариант, чтобы обновить ссылки):</strong>
+                <strong>Возможные варианты написания в архивных делах (нажмите на любой вариант, чтобы переключить ссылки):</strong>
                 <div id="variantChips" class="variant-chips"></div>
             </div>
             <div id="linksContainer" class="db-links-grid"></div>
@@ -82,15 +110,13 @@
                     <span class="tool-tag">Поволжье • Центр • Сибирь • Урал • Кавказ</span>
                     <h3>Региональные архивы по областям</h3>
                     <p style="margin-bottom: 12px;">Выберите регион проживания, эвакуации или высылки предков, чтобы перейти в нужный государственный архив:</p>
-                    <select id="regionArchSelect" onchange="updateRegionArch()" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #FAF8F5; margin-bottom: 14px;">
+                    <select id="regionArchSelect" onchange="updateRegionArch()" style="width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #FCF9F5; margin-bottom: 14px;">
                         <option value="https://rusarchives.ru|Перейти в ГАСО (Саратов) →">Саратовская область (ГАСО — Правобережье)</option>
                         <option value="https://engels-archive.ru|Перейти в ГИА НП (Энгельс) →">Энгельс (ГИА НП — АССР Немцев Поволжья)</option>
                         <option value="https://ivarh.ru|Перейти в ГАИО (Иваново и г. Шуя) →">Ивановская область (ГАИО, г. Шуя)</option>
                         <option value="https://regsamarh.ru|Перейти в ЦГАСО (Самара) →">Самарская область (ЦГАСО — Заволжье)</option>
                         <option value="https://gavo.volgograd.ru|Перейти в ГАВО (Волгоград) →">Волгоградская область (ГАВО — Сарепта)</option>
                         <option value="https://iaoo.ru|Перейти в ГИАОО (Омск) →">Омская область (ГИАОО —
-Статьи, новости и видео от популярных блогеров и СМИ | Будь в теме — будь в Дзене
-dzen.ru
 
 
 Сибирь)</option>
@@ -183,8 +209,7 @@ dzen.ru
         </div>
     </section>
 
-
-<section id="timeline">
+    <section id="timeline">
         <div class="section-header">
             <h2>Где искать документы по периодам истории</h2>
             <p>Понимание исторического контекста подскажет, в каком именно ведомстве хранятся записи о вашей семье.</p>
@@ -207,22 +232,22 @@ dzen.ru
     <section id="about">
         <div class="about-box">
             <h2 style="margin-bottom: 16px;">О проекте «Переписанные истории предков»</h2>
-            <p><strong>«Переписанные истории предков» (Rewritten Ancestral Histories)</strong> — молодежная волонтерская инициатива, выросшая из моего личного опыта поиска семейных корней. Изучая историю своей семьи, я увидела две главные проблемы: архивные данные разбросаны по десяткам разрозненных источников, а новички часто не знают, с какой стороны подступиться к старым документам и искаженным при переводе фамилиям.</p>
+            <p><strong>«Переписанные истории
+
+
+предков» (Rewritten Ancestral Histories)</strong> — молодежная волонтерская инициатива, выросшая из моего личного опыта поиска семейных корней. Изучая историю своей семьи, я увидела две главные проблемы: архивные данные разбросаны по десяткам разрозненных источников, а новички часто не знают, с какой стороны подступиться к старым документам и искаженным при переводе фамилиям.</p>
             <p style="margin-top: 12px;">Этот сайт объединяет легальные открытые ресурсы РФ, понятные алгоритмы поиска и команду волонтеров, готовую безвозмездно помочь семьям восстановить их историю независимо от региона.</p>
-            <div class="disclaimer"><strong>Правовая информация:</strong> проект носит исключительно культурно-просветительский и волонтерский характер, не оказывает платных услуг и опирается на открытые источники РФ, архивные документы старше 75 лет (в соответствии с законодательством РФ) и материалы, полученные в рамках сотрудничества с архивами.</div>
+            <div class="disclaimer"><strong>Правовая информация и источники РФ:</strong> проект носит исключительно культурно-просветительский и волонтерский характер, не оказывает платных услуг и опирается на легальные открытые источники РФ, архивные документы старше 75 лет (в соответствии со ст. 25 ФЗ-125 «Об архивном деле в РФ») и материалы, предоставленные в рамках сотрудничества с архивами.</div>
         </div>
     </section>
 
     <section id="request" style="text-align: center;">
         <h2 style="font-size: 32px; margin-bottom: 14px;">Нужна помощь волонтеров с поиском или расшифровкой?</h2>
-        <p style="color:
-
-
-var(--muted); max-width: 620px; margin: 0 auto 28px;">Напишите нам в Telegram, указав всё, что вам уже известно о предках — мы поможем составить маршрут поиска, расшифровать старую запись или определить нужный архив.</p>
+        <p style="color: var(--muted); max-width: 620px; margin: 0 auto 28px;">Напишите нам в Telegram, указав всё, что вам уже известно о предках — мы поможем составить маршрут поиска, расшифровать старую запись или определить нужный архив.</p>
         <a href="https://t.me" target="_blank" class="btn-primary">Написать волонтерам в Telegram</a>
     </section>
 
-    <footer>2027 «Переписанные истории предков» (Rewritten Ancestral Histories). Некоторые материалы основаны на открытых источниках РФ, документах старше 75 лет и данных, предоставленных при сотрудничестве с архивами.</footer>
+    <footer>2027 «Переписанные истории предков» (Rewritten Ancestral Histories). Основано на открытых источниках РФ, документах старше 75 лет и данных, предоставленных при сотрудничестве с архивами.</footer>
 </div>
 Telegram – a new era of messaging
 Telegram – a new era of messaging
@@ -325,6 +350,11 @@ Array.from(variants).slice(0, 14);
             '<a href="' + u4 + '" target="_blank" class="db-quick-link">Поиск по колониям и описям →</a>';
     }
 
+    function quickExample(surname) {
+        document.getElementById('surnameInput').value = surname;
+        runSmartSearch();
+    }
+
     function runSmartSearch() {
         var raw = document.getElementById('surnameInput').value.trim();
         if (!raw) { alert('Введите фамилию предка для поиска.'); return; }
@@ -385,12 +415,11 @@ Array.from(variants).slice(0, 14);
             'Директору ' + arch + '\nОт ' + user + '\n\n' +
             'ЗАЯВЛЕНИЕ О ПРОВЕДЕНИИ ГЕНЕАЛОГИЧЕСКОГО ПОИСКА\n\n' +
             'Прошу Вас провести выявление архивных сведений (документы старше 75 лет в соответствии со ст. 25 ФЗ-125 «Об архивном деле в РФ») в отношении моего предка:\n' +
-            '— ФИО: ' + ancestor + '\n' +
+
+
+'— ФИО: ' + ancestor + '\n' +
             '— Место проживания / приписки: ' + village + '\n\n' +
-            'Прошу проверить наличие
-
-
-документа: ' + doc + '.\n' +
+            'Прошу проверить наличие документа: ' + doc + '.\n' +
             'При положительном результате прошу сообщить шифр дела (фонд, опись, дело) и стоимость изготовления архивной справки или копии листа.\n\n' +
             'С уважением, ' + user;
     }
